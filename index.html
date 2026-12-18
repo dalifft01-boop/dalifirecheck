@@ -665,6 +665,7 @@
             const container = document.getElementById('basicChecksContainer');
             let items = [
                 { id: 'oilCheck', label: '車輛油量是否大於 2/3', desc: '油量錶指針需高於 2/3 位置' }
+                { id: 'timeCheck', label: '行車紀錄器時間是否校正', desc: '確認時間是否跑掉並調整' }
             ];
 
             if (vType === 'water') {
@@ -928,10 +929,8 @@
             const vType = vehicle.vehicleType || 'water';
 
             let basicChecksList = [];
-            basicChecksList.push({
-                label: '車輛油量(>2/3)',
-                val: document.querySelector('input[name="oilCheck"]:checked').value
-            });
+            basicChecksList.push({ label: '車輛油量(>2/3)', val: document.querySelector('input[name="oilCheck"]:checked').value });
+            basicChecksList.push({ label: '時間校正完成', val: document.querySelector('input[name="timeCheck"]:checked').value });
 
             if (vType === 'water') {
                 basicChecksList.push({ label: '水箱滿水', val: document.querySelector('input[name="item2Check"]:checked').value });

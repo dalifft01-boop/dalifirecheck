@@ -283,7 +283,14 @@
                         <div class="tab-pane fade" id="set-staff-pane" role="tabpanel">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h6 class="fw-bold text-secondary mb-0">人員資料庫管理</h6>
-                                <button class="btn btn-sm btn-primary" onclick="openAddStaffModal()"><i class="fa-solid fa-user-plus me-1"></i>新增人員</button>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="sortStaffByNumber()">
+                                        <i class="fa-solid fa-arrow-up-1-9 me-1"></i>依號碼排序
+                                    </button>
+                                    <button class="btn btn-sm btn-primary" onclick="openAddStaffModal()">
+                                        <i class="fa-solid fa-user-plus me-1"></i>新增人員
+                                    </button>
+                                </div>
                             </div>
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle">
@@ -1712,7 +1719,20 @@
             new bootstrap.Modal(document.getElementById('staffEditModal')).show();
         }
 
-        function saveStaffData() {
+         // 自然數值排序比較函式（支援純數字與英數混合編號）
+        function compareStaffNumbers(a, b) {
+            return String(a.number || '').localeCompare(String(b.number || ''), undefined, { numeric: true, sensitivity: 'base' });
+        }
+
+        // 手動點擊「依號碼排序」按鈕
+        function sortStaffByNumber() {
+            staffList.sort(compareStaffNumbers);
+            saveData();
+            initSelectors();
+            renderAdminStaff();
+            alert('人員清單已依「編號/號碼」由小到大排序完成！');
+        }
+       function saveStaffData() {
             const idx = parseInt(document.getElementById('editStaffIndex').value);
             const title = document.getElementById('modalStaffTitleInput').value.trim();
             const number = document.getElementById('modalStaffNumber').value.trim();
@@ -1731,6 +1751,7 @@
                 staffList[idx] = staffObj;
             }
 
+            staffList.sort(compareStaffNumbers); // ← 新增/編輯人員儲存時自動依號碼排序
             saveData();
             initSelectors();
             renderAdminStaff();
